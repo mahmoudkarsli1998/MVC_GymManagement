@@ -1,4 +1,4 @@
-﻿@model Plan
+﻿@model UpdatePlanViewModel
 
 @{
 ViewData["Title"] = "Edit plan";
@@ -11,12 +11,14 @@ ViewData["Title"] = "Edit plan";
 </div>
 
 <form asp-action="Edit" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
     <div class="form-section">
         <div class="form-grid">
             <div class="field full">
-                <label asp-for="Name"></label>
-                <input asp-for="Name" class="input-r" readonly />
+                <label asp-for="PlanName"></label>
+                <input asp-for="PlanName" class="input-r" readonly />
+                <span asp-validation-for="PlanName" class="text-danger"></span>
                 <div class="field-hint">Plan names can't be changed.</div>
             </div>
             <div class="field">
@@ -25,6 +27,7 @@ ViewData["Title"] = "Edit plan";
                     <input asp-for="Price" type="number" step="0.01" min="0.01" class="input-r" />
                     <span class="addon">EGP</span>
                 </div>
+                <span asp-validation-for="Price" class="text-danger"></span>
             </div>
             <div class="field">
                 <label asp-for="DurationDays"></label>
@@ -32,10 +35,12 @@ ViewData["Title"] = "Edit plan";
                     <input asp-for="DurationDays" type="number" min="1" max="365" class="input-r" />
                     <span class="addon">days</span>
                 </div>
+                <span asp-validation-for="DurationDays" class="text-danger"></span>
             </div>
             <div class="field full">
                 <label asp-for="Description"></label>
                 <textarea asp-for="Description" class="input-r" rows="4"></textarea>
+                <span asp-validation-for="Description" class="text-danger"></span>
             </div>
         </div>
     </div>
