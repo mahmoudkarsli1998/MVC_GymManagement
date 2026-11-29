@@ -1,3 +1,9 @@
+using Microsoft.EntityFrameworkCore;
+using MVC_GymManagement.Contexts;
+using MVC_GymManagement.Repositories;
+using MVC_GymManagement.Repositories.Classes;
+using MVC_GymManagement.Repositories.Interfaces;
+
 namespace MVC_GymManagement
 {
     public class Program
@@ -8,6 +14,14 @@ namespace MVC_GymManagement
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            // Register DbContext Service  within DI 
+            builder.Services.AddDbContext<GymDbContext>(options =>
+                options.UseSqlServer(builder.Configuration.GetConnectionString("GymDbContext")));
+
+            // Register PlanRepository Service within DI
+            builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
             var app = builder.Build();
 
