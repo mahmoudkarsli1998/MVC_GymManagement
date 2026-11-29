@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_GymManagement.Contexts;
+using MVC_GymManagement.Repositories;
 using MVC_GymManagement.Repositories.Classes;
 using MVC_GymManagement.Repositories.Interfaces;
 
@@ -20,6 +21,7 @@ namespace MVC_GymManagement
 
             // Register PlanRepository Service within DI
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
             var app = builder.Build();
 
