@@ -80,5 +80,17 @@ namespace MVC_GymManagement.Services.Classes
 
             
         }
+
+        public async Task<bool> ToggleActivationStatus(int id, CancellationToken ct = default)
+        {
+            var plan = await _planRepository.GetPlanByIdAsync(id, ct);
+            if (plan is null || (!plan.IsActive && await HasCurrentMembershipsAsync(id, ct)))
+                return false;
+
+            plan.IsActive = !plan.IsActive;
+            plan.UpdateddAt = DateTime.Now;
+
+            return await _planRepository.UpdateAsync(ct) > 0;
+        }
     }
 }
