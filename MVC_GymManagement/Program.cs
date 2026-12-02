@@ -3,10 +3,12 @@ using MVC_GymManagement.Contexts;
 using MVC_GymManagement.Repositories;
 using MVC_GymManagement.Repositories.Classes;
 using MVC_GymManagement.Repositories.Interfaces;
+using MVC_GymManagement.Services.Classes;
+using MVC_GymManagement.Services.Interfaces;
 
 namespace MVC_GymManagement
 {
-    public class Program
+    public class Program    
     {
         public static void Main(string[] args)
         {
@@ -22,6 +24,7 @@ namespace MVC_GymManagement
             // Register PlanRepository Service within DI
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+            builder.Services.AddScoped<IPlanService, PlanService>();
 
             var app = builder.Build();
 
