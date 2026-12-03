@@ -4,41 +4,19 @@
     ViewData["Title"] = "Plans";
 }
 
-@if (TempData["SuccessMessage"] is string successMessage)
+@if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
 {
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-        <div class="toast text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="4000">
-            <div class="d-flex">
-                <div class="toast-body">
-                    @successMessage
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
+    <div class="toasts" role="status" aria-live="polite">
+        @if (TempData["SuccessMessage"] is not null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        @if (TempData["ErrorMessage"] is not null)
+        {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
     </div>
 }
-
-@if (TempData["ErrorMessage"] is string errorMessage)
-{
-    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
-        <div class="toast text-bg-danger border-0" role="alert" aria-live="assertive" aria-atomic="true" data-bs-autohide="true" data-bs-delay="4000">
-            <div class="d-flex">
-                <div class="toast-body">
-                    @errorMessage
-                </div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
-            </div>
-        </div>
-    </div>
-}
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll(".toast").forEach(function (toastElement) {
-            bootstrap.Toast.getOrCreateInstance(toastElement).show();
-        });
-    });
-</script>
 
 <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
 

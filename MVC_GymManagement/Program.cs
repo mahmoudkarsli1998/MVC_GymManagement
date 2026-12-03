@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using MVC_GymManagement.Contexts;
+using MVC_GymManagement.Profiles;
 using MVC_GymManagement.Repositories;
 using MVC_GymManagement.Repositories.Classes;
 using MVC_GymManagement.Repositories.Interfaces;
@@ -23,8 +24,21 @@ namespace MVC_GymManagement
 
             // Register PlanRepository Service within DI
             builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+            builder.Services.AddScoped<IMemberRepository, MemberRepository>();
             builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
             builder.Services.AddScoped<IPlanService, PlanService>();
+            builder.Services.AddScoped<IMemberService, MemberService>();
+
+            //Default life time --> transient
+            //builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));
+            //builder.Services.AddAutoMapper(cfg => { },typeof(MappingProfile).Assembly);
+            //builder.Services.AddAutoMapper(cfg => { },[typeof(MappingProfile).Assembly],serviceLifetime: ServiceLifetime.Scoped);
+            //builder.Services.AddAutoMapper(mapper => mapper.AddProfiles([new MappingProfile()]));
+
+            builder.Services.AddAutoMapper(mapper =>
+            {
+                mapper.AddProfile(new MappingProfile());
+            });
 
             var app = builder.Build();
 

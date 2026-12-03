@@ -1,0 +1,57 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using MVC_GymManagement.Services.Interfaces;
+using MVC_GymManagement.ViewModels.Members;
+
+namespace MVC_GymManagement.Controllers.Members
+{
+    public class MemberController :  Controller
+    {
+        private readonly IMemberService _memberService;
+
+        public MemberController(IMemberService memberService)
+        {
+            _memberService = memberService;
+        }
+
+        public async Task<IActionResult> Index(CancellationToken ct = default)
+        {
+            var members = await _memberService.GetAllMembersAsync(ct);
+            return View(members); 
+        }
+
+        #region Details
+        public async Task<IActionResult> Details(int id, CancellationToken ct = default)
+        {
+            var memberViewModel = await _memberService.GetMemberDetailsAsync(id, ct);
+            if (memberViewModel is null)
+            {
+                TempData["ErrorMessage"] = "Member not found.";
+                return RedirectToAction(nameof(Index));
+            }
+            return View(memberViewModel);
+        }
+        #endregion
+
+        #region Create
+        [HttpGet]
+        public IActionResult Create() => View();
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateMemberViewModel model, CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var result = await _memberService.CreateMemberAsync(model, ct);
+
+            if (result == false)
+            {
+                ModelState.AddModelError("", "A Member can not be created");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member created successfully";
+            return RedirectToAction(nameof(Index));
+        }
+        #endregion
+    }
+}

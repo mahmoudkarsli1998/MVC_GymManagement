@@ -1,4 +1,4 @@
-﻿using MVC_GymManagement.ViewModels;
+﻿using MVC_GymManagement.ViewModels.Plans;
 
 namespace MVC_GymManagement.Services.Interfaces
 {

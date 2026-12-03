@@ -1,7 +1,9 @@
 ﻿using MVC_GymManagement.Repositories;
+using AutoMapper;
+using MVC_GymManagement.Entities;
 using MVC_GymManagement.Repositories.Interfaces;
 using MVC_GymManagement.Services.Interfaces;
-using MVC_GymManagement.ViewModels;
+using MVC_GymManagement.ViewModels.Plans;
 
 namespace MVC_GymManagement.Services.Classes
 {
@@ -9,25 +11,19 @@ namespace MVC_GymManagement.Services.Classes
     {
         private readonly IPlanRepository _planRepository;
         private readonly IMembershipRepository _membershipRepository;
+        private readonly IMapper _mapper;
 
-        public PlanService(IPlanRepository planRepository , IMembershipRepository membershipRepository)
+        public PlanService(IPlanRepository planRepository , IMembershipRepository membershipRepository, IMapper mapper)
         {
             _planRepository = planRepository;
             _membershipRepository = membershipRepository;
+            _mapper = mapper;
         }
         public async Task<IEnumerable<PlanViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
             var plans = await _planRepository.GetAllPlansAsync(ct);
-            var plansViewModel = plans.Select(p => new PlanViewModel()
-            {
-                Id = p.Id,
-                Name = p.Name,
-                Description = p.Description,
-                DurationDays = p.DurationDays,
-                IsActive = p.IsActive,
-                Price = p.Price
-            }).OrderBy(p => p.DurationDays);
-            return plansViewModel;
+            var plansViewModels = _mapper.Map<IEnumerable<Plan>, IEnumerable<PlanViewModel>>(plans.OrderBy(p => p.DurationDays));
+            return plansViewModels;
         }
 
         public async Task<UpdatePlanViewModel?> GetPlanToUpdateAsync(int id, CancellationToken ct = default)
@@ -43,15 +39,7 @@ namespace MVC_GymManagement.Services.Classes
                 return null;
             }
 
-            var planViewModel = new UpdatePlanViewModel()
-            {
-                PlanName = plan.Name,
-                Description = plan.Description,
-                DurationDays = plan.DurationDays,
-                Price = plan.Price
-            };
-
-            return planViewModel;
+            return _mapper.Map<UpdatePlanViewModel>(plan);
         }
 
         private async Task<bool> HasCurrentMembershipsAsync(int planId, CancellationToken ct)
@@ -71,9 +59,7 @@ namespace MVC_GymManagement.Services.Classes
                 return false;
             }
 
-            plan.Description = model.Description;
-            plan.Price = model.Price;
-            plan.DurationDays = model.DurationDays;
+            _mapper.Map(model, plan);
             plan.UpdateddAt = DateTime.Now;
 
             return await _planRepository.UpdateAsync(ct) > 0;
