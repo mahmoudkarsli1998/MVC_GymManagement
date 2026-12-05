@@ -5,18 +5,14 @@ using System.Linq.Expressions;
 
 namespace MVC_GymManagement.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenericRepository<MemberShip> ,  IMembershipRepository
     {
         private readonly GymDbContext _gymDbContext;
 
-        public MembershipRepository(GymDbContext gymDbContext)
+        public MembershipRepository(GymDbContext gymDbContext) : base(gymDbContext)
         {
             _gymDbContext = gymDbContext;
         }
-        public async Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> predicate, CancellationToken ct)
-        {
-            return await _gymDbContext.MemberShips.AnyAsync(predicate , ct);
-
-        }
+        
     }
 }
