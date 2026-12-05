@@ -54,6 +54,12 @@ namespace MVC_GymManagement.Profiles
                     Street = src.Street,
                     City = src.City
                 }));
+
+
+            CreateMap<Member, UpdateMemberViewModel>()
+                    .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                    .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+                    .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
         }
 
         private void MapPlan()

@@ -9,5 +9,9 @@ namespace MVC_GymManagement.Services.Interfaces
         Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default);
 
         Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default);
+
+        // Edit 
+
+        Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int memberID, CancellationToken ct = default);
     }
 }

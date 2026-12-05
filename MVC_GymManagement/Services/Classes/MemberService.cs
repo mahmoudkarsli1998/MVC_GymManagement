@@ -57,5 +57,11 @@ namespace MVC_GymManagement.Services.Classes
 
             return viewModel;
         }
+
+        public async Task<UpdateMemberViewModel?> GetMemberToUpdateAsync(int memberID, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberID, ct: ct);
+            return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+        }
     }
 }
