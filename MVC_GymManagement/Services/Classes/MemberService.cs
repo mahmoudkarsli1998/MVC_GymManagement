@@ -3,6 +3,7 @@ using AutoMapper;
 using MVC_GymManagement.Entities;
 using MVC_GymManagement.Services.Interfaces;
 using MVC_GymManagement.ViewModels.Members;
+using MVC_GymManagement.Repositories;
 
 namespace MVC_GymManagement.Services.Classes
 {
@@ -11,10 +12,15 @@ namespace MVC_GymManagement.Services.Classes
         private readonly IMemberRepository _memberRepository;
         private readonly IMapper _mapper;
 
-        public MemberService(IMemberRepository memberRepository, IMapper mapper)
+        private readonly IMembershipRepository _membershipRepository;
+
+        public MemberService(IMemberRepository memberRepository, IMapper mapper , IMembershipRepository membershipRepository)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
+            _membershipRepository = membershipRepository;
+
+
         }
 
         public async Task<bool> CreateMemberAsync(CreateMemberViewModel model, CancellationToken ct = default)
@@ -62,6 +68,19 @@ namespace MVC_GymManagement.Services.Classes
         {
             var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberID, ct: ct);
             return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
+        }
+
+        public async Task<bool> RemoveMemberAsync(int memberId, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberId, tracking:true  , ct:ct);
+            if (member is null) return false;
+
+            var now = DateTime.Now;
+            if (await _membershipRepository.AnyAsync(m => m.MemberId == memberId && m.EndDate > now, ct))
+                return false;
+
+            var result = await _memberRepository.DeleteAsync(member, ct) > 0;
+            return result;
         }
 
         public async Task<bool> UpdateMemberDetailsAsync(int memberID, UpdateMemberViewModel model, CancellationToken ct = default)
