@@ -43,6 +43,11 @@ namespace MVC_GymManagement.Repositories.Classes
                                 .FirstOrDefaultAsync(m => m.Id == id, ct);
         }
 
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+            return await SaveAsync(ct);
+        }
+
         private async Task<int> SaveAsync(CancellationToken ct)
         {
             try

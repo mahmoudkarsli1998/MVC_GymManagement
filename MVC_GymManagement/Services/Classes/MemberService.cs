@@ -63,5 +63,21 @@ namespace MVC_GymManagement.Services.Classes
             var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberID, ct: ct);
             return member is null ? null : _mapper.Map<UpdateMemberViewModel>(member);
         }
+
+        public async Task<bool> UpdateMemberDetailsAsync(int memberID, UpdateMemberViewModel model, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == memberID, tracking: true, ct: ct);
+
+            if (member is null) return false;
+
+            if(await _memberRepository.AnyAsync(m => m.Email == model.Email && m.Id != memberID, ct))
+                return false;
+            if(await _memberRepository.AnyAsync(m => m.Phone == model.Phone && m.Id != memberID, ct))
+                return false;
+
+            _mapper.Map(model, member);
+            var result = await _memberRepository.UpdateAsync(ct);
+            return result > 0;
+        }
     }
 }

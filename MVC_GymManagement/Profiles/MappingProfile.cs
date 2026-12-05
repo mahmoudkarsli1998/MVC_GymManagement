@@ -60,6 +60,20 @@ namespace MVC_GymManagement.Profiles
                     .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
                     .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
                     .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(dest => dest.Address, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    if (dest.Address == null)
+                    {
+                        dest.Address = new Address();
+                    }
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.Street = src.Street;
+                    dest.Address.City = src.City;
+                    dest.UpdateddAt = DateTime.Now;
+                });
         }
 
         private void MapPlan()

@@ -68,6 +68,23 @@ namespace MVC_GymManagement.Controllers.Members
             }
             return View(member);
         }
+
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult> Edit([FromRoute]int id, UpdateMemberViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var result = await _memberService.UpdateMemberDetailsAsync(id, model, ct);
+            if (result == false)
+            {
+                ModelState.AddModelError("", "Member can not be updated");
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Member updated successfully";
+            return RedirectToAction(nameof(Index));
+        }
         #endregion
     }
 }

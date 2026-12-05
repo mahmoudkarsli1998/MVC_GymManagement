@@ -15,6 +15,8 @@ namespace MVC_GymManagement.Repositories.Interfaces
 
         // Edit 
 
-        Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false , CancellationToken ct = default); 
+        Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false , CancellationToken ct = default);
+
+        Task<int> UpdateAsync(CancellationToken ct = default);
     }
 }
