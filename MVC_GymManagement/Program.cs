@@ -6,6 +6,7 @@ using MVC_GymManagement.Profiles;
 using MVC_GymManagement.Repositories;
 using MVC_GymManagement.Repositories.Classes;
 using MVC_GymManagement.Repositories.Interfaces;
+using MVC_GymManagement.Services;
 using MVC_GymManagement.Services.Classes;
 using MVC_GymManagement.Services.Interfaces;
 
@@ -33,6 +34,8 @@ namespace MVC_GymManagement
             builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
             builder.Services.AddScoped<IPlanService, PlanService>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+
 
             //Default life time --> transient
             //builder.Services.AddAutoMapper(mapper => mapper.AddProfile(new MappingProfile()));

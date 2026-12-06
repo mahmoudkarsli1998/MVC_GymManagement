@@ -13,6 +13,17 @@ namespace MVC_GymManagement.Repositories.Classes
         {
             _gymDbContext = gymDbContext;
         }
-        
+
+        public async Task<List<MemberShip>> GetAllMembershipsWithPlansAsync(Expression<Func<MemberShip, bool>>? predicate, CancellationToken ct = default)
+        {
+            IQueryable<MemberShip> query = _gymDbContext.MemberShips.AsNoTracking()
+                .Include(ms => ms.Plan)
+                .Include(ms => ms.Member);
+            if (predicate != null)
+            {
+                query = query.Where(predicate);
+            }
+            return await query.OrderBy(ms => ms.StartDate).ToListAsync(ct);
+        }
     }
 }

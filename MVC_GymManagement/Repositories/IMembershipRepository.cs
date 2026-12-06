@@ -6,5 +6,6 @@ namespace MVC_GymManagement.Repositories
 {
     public interface IMembershipRepository : IGenericRepository<MemberShip>
     {
+        Task<List<MemberShip>> GetAllMembershipsWithPlansAsync(Expression<Func<MemberShip, bool>>? predicate, CancellationToken ct = default);
     }
 }

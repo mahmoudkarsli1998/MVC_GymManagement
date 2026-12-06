@@ -17,7 +17,7 @@ namespace MVC_GymManagement.Entities
         public Plan Plan { get; set; } = default!;
 
         [NotMapped]
-        public string Status => StartDate > DateTime.Now ? "UpComing" :
+        public string Status => StartDate > DateTime.Now ? "Upcoming" :
                                  EndDate > DateTime.Now ? "Active" :
                                  "Expired";
     }

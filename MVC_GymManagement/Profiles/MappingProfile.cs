@@ -1,6 +1,7 @@
 using AutoMapper;
 using MVC_GymManagement.Entities;
 using MVC_GymManagement.ViewModels.Members;
+using MVC_GymManagement.ViewModels.MemberShips;
 using MVC_GymManagement.ViewModels.Plans;
 
 namespace MVC_GymManagement.Profiles
@@ -12,6 +13,15 @@ namespace MVC_GymManagement.Profiles
             //Organize rules for mapping
             MapMember();
             MapPlan();
+            MapMemberShip();
+        }
+
+
+        private void MapMemberShip() 
+        {
+            CreateMap<MemberShip, MemberShipViewModel>()
+                .ForMember(dist => dist.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+                .ForMember(dist => dist.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
         }
 
         private void MapMember()
