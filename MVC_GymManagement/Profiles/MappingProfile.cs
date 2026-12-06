@@ -3,6 +3,8 @@ using MVC_GymManagement.Entities;
 using MVC_GymManagement.ViewModels.Members;
 using MVC_GymManagement.ViewModels.MemberShips;
 using MVC_GymManagement.ViewModels.Plans;
+using MVC_GymManagement.ViewModels.Sessions;
+using MVC_GymManagement.ViewModels.Trainers;
 
 namespace MVC_GymManagement.Profiles
 {
@@ -14,6 +16,50 @@ namespace MVC_GymManagement.Profiles
             MapMember();
             MapPlan();
             MapMemberShip();
+            MapTrainer();
+            MapSession();
+        }
+
+        private void MapTrainer()
+        {
+            CreateMap<Trainer, TrainerViewModel>()
+                .ForMember(dest => dest.Gender, opt => opt.MapFrom(src => src.Gender.ToString()))
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialities.ToString()))
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => $"{src.Address.BuildingNumber} - {src.Address.Street} - {src.Address.City}"))
+                // HireDate is stored in BaseEntity.CreatedAt (mapped to the "HireDate" column)
+                .ForMember(dest => dest.HireDate, opt => opt.MapFrom(src => src.CreatedAt));
+
+            CreateMap<CreateTrainerViewModel, Trainer>()
+                .ForMember(dest => dest.Specialities, opt => opt.MapFrom(src => src.Specialties))
+                .ForMember(dest => dest.Address,
+                opt => opt.MapFrom(src => new Address
+                {
+                    BuildingNumber = src.BuildingNumber,
+                    Street = src.Street,
+                    City = src.City
+                }));
+
+            CreateMap<Trainer, TrainerToUpdateViewModel>()
+                .ForMember(dest => dest.Specialties, opt => opt.MapFrom(src => src.Specialities))
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
+
+            CreateMap<TrainerToUpdateViewModel, Trainer>()
+                .ForMember(dest => dest.Specialities, opt => opt.MapFrom(src => src.Specialties))
+                .ForMember(dest => dest.Address, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    if (dest.Address == null)
+                    {
+                        dest.Address = new Address();
+                    }
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.Street = src.Street;
+                    dest.Address.City = src.City;
+                    dest.UpdateddAt = DateTime.Now;
+                });
         }
 
 
@@ -22,6 +68,22 @@ namespace MVC_GymManagement.Profiles
             CreateMap<MemberShip, MemberShipViewModel>()
                 .ForMember(dist => dist.MemberName, opt => opt.MapFrom(src => src.Member.Name))
                 .ForMember(dist => dist.PlanName, opt => opt.MapFrom(src => src.Plan.Name));
+
+            // EndDate is set in the service from the plan's DurationDays
+            CreateMap<CreateMemberShipViewModel, MemberShip>()
+                .ForMember(dest => dest.EndDate, opt => opt.Ignore());
+        }
+
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>()
+                .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
+
+            CreateMap<CreateSessionViewModel, Session>();
+
+            CreateMap<Session, UpdateSessionViewModel>();
+
+            CreateMap<UpdateSessionViewModel, Session>();
         }
 
         private void MapMember()
