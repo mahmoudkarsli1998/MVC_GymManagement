@@ -87,6 +87,19 @@ namespace MVC_GymManagement.Controllers.Members
         }
         #endregion
 
+        #region Picture
+        [HttpGet]
+        public async Task<IActionResult> Picture(int id, CancellationToken ct)
+        {
+            var photo = await _memberService.GetMemberPhotoAsync(id, ct);
+            if (photo is null)
+                return NotFound();
+
+            // File(...) sends the bytes and closes the stream for us
+            return File(photo.Value.Stream, photo.Value.ContentType);
+        }
+        #endregion
+
         #region Delete
         [HttpGet]
         public async Task<IActionResult> Delete(int id , CancellationToken ct) 

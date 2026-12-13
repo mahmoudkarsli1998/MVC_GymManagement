@@ -16,7 +16,7 @@ namespace MVC_GymManagement.ViewModels.MemberShips
 
         // Optional: empty means today
         [DataType(DataType.Date)]
-        [Display(Name = "Start date")]
+        [Display(Name = "Start Date")]
         public DateTime? StartDate { get; set; }
     }
 }

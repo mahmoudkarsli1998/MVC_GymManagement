@@ -13,12 +13,16 @@ namespace MVC_GymManagement.Services.Classes
         private readonly IMapper _mapper;
 
         private readonly IMembershipRepository _membershipRepository;
+        private readonly IAttachmentService _attachmentService;
 
-        public MemberService(IMemberRepository memberRepository, IMapper mapper , IMembershipRepository membershipRepository)
+        private const string PhotoFolder = "members";
+
+        public MemberService(IMemberRepository memberRepository, IMapper mapper , IMembershipRepository membershipRepository, IAttachmentService attachmentService)
         {
             _memberRepository = memberRepository;
             _mapper = mapper;
             _membershipRepository = membershipRepository;
+            _attachmentService = attachmentService;
 
 
         }
@@ -36,7 +40,22 @@ namespace MVC_GymManagement.Services.Classes
 
             var member = _mapper.Map<Member>(model);
 
+            if (model.PhotoFile is not null)
+            {
+                using var photoStream = model.PhotoFile.OpenReadStream();
+                var photoName = await _attachmentService.UploadAsync(photoStream, model.PhotoFile.FileName, PhotoFolder, ct);
+                if (photoName is null)
+                    return false;
+
+                member.Photo = photoName;
+            }
+
             var result = await _memberRepository.AddAsync(member, ct);
+
+            // DB save failed after the upload: delete the file we just saved
+            if (result <= 0 && member.Photo is not null)
+                _attachmentService.Delete(member.Photo, PhotoFolder);
+
             return result > 0;
         }
 
@@ -80,7 +99,21 @@ namespace MVC_GymManagement.Services.Classes
                 return false;
 
             var result = await _memberRepository.DeleteAsync(member, ct) > 0;
+
+            // Member deleted: delete their photo too
+            if (result && member.Photo is not null)
+                _attachmentService.Delete(member.Photo, PhotoFolder);
+
             return result;
+        }
+
+        public async Task<(Stream Stream, string ContentType)?> GetMemberPhotoAsync(int id, CancellationToken ct = default)
+        {
+            var member = await _memberRepository.FirstOrDefaultAsync(m => m.Id == id, ct: ct);
+            if (member?.Photo is null)
+                return null;
+
+            return _attachmentService.GetFile(member.Photo, PhotoFolder);
         }
 
         public async Task<bool> UpdateMemberDetailsAsync(int memberID, UpdateMemberViewModel model, CancellationToken ct = default)

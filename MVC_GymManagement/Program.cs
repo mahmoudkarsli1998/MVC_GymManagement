@@ -38,6 +38,7 @@ namespace MVC_GymManagement
             builder.Services.AddScoped<IMemberShipService, MemberShipService>();
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAttachmentService, AttachmentService>();
 
 
             //Default life time --> transient

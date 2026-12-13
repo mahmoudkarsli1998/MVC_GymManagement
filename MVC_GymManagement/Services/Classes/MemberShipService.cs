@@ -24,10 +24,8 @@ namespace MVC_GymManagement.Services.Classes
         }
         public async Task<IEnumerable<MemberShipViewModel>> GetAllMemberShipsAsync(CancellationToken ct = default)
         {
-            var now = DateTime.Now;
-
-            // Current Memberships [Active - Upcoming]
-            var memberships = await _membershipRepository.GetAllMembershipsWithPlansAsync(m => m.EndDate > now, ct);
+            // Get All Memberships [Active - Expired - upcoming]
+            var memberships = await _membershipRepository.GetAllMembershipsWithPlansAsync(null, ct);
 
             return _mapper.Map<IEnumerable<MemberShipViewModel>>(memberships);
         }

@@ -19,5 +19,9 @@ namespace MVC_GymManagement.Services.Interfaces
         // Delete
 
         Task<bool> RemoveMemberAsync(int memberId, CancellationToken ct = default);
+
+        // Photo
+
+        Task<(Stream Stream, string ContentType)?> GetMemberPhotoAsync(int id, CancellationToken ct = default);
     }
 }

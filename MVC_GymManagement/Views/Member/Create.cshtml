@@ -1,5 +1,6 @@
-@using MVC_GymManagement.Entities.Enums
+﻿@using MVC_GymManagement.Entities.Enums
 @model CreateMemberViewModel
+
 @{
     ViewData["Title"] = "Add member";
 }
@@ -11,10 +12,23 @@
     </div>
 </div>
 
-<form asp-action="Create" method="post" class="card-r form-card">
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card-r form-card">
     <div asp-validation-summary="ModelOnly" class="form-alert"></div>
     <div class="form-section">
         <h2 class="form-section-title">Personal info</h2>
+        <div class="form-section">
+            <h2 class="form-section-title">Profile photo</h2>
+            <p class="form-section-hint">JPG or PNG, up to 5 MB.</p>
+            <label class="photo-drop">
+                <span class="avatar" id="photo-preview"><i class="bi bi-camera"></i></span>
+                <span>
+                    <strong>Choose a photo</strong>
+                    <small>Click to browse your files</small>
+                </span>
+                <input asp-for="PhotoFile" type="file" accept=".jpg,.jpeg,.png" data-photo-input="#photo-preview" />
+            </label>
+            <span asp-validation-for="PhotoFile" class="field-error"></span>
+        </div>
         <p class="form-section-hint">Email and phone must be unique.</p>
         <div class="form-grid">
             <div class="field full">
@@ -40,8 +54,8 @@
             <div class="field">
                 <label>Gender</label>
                 <div class="segmented">
-                    <label><input type="radio" asp-for="Gender" value="@Gender.Male" /><span>Male</span></label>
-                    <label><input type="radio" asp-for="Gender" value="@Gender.Female" /><span>Female</span></label>
+                    <label><input type="radio" asp-for="Gender" value="@Gender.Male" /><span><i class="bi bi-gender-male"></i> Male</span></label>
+                    <label><input type="radio" asp-for="Gender" value="@Gender.Female" /><span><i class="bi bi-gender-female"></i> Female</span></label>
                 </div>
                 <span asp-validation-for="Gender" class="field-error"></span>
             </div>
@@ -54,7 +68,7 @@
         <div class="form-grid three">
             <div class="field">
                 <label asp-for="BuildingNumber"></label>
-                <input asp-for="BuildingNumber" class="input-r" />
+                <input asp-for="BuildingNumber" class="input-r" min="1" max="9000" />
                 <span asp-validation-for="BuildingNumber" class="field-error"></span>
             </div>
             <div class="field">

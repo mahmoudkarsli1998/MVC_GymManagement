@@ -24,7 +24,8 @@ namespace MVC_GymManagement.Controllers
             await LoadDropDownsAsync(ct);
             var model = new CreateMemberShipViewModel
             {
-                MemberId = memberId ?? 0
+                MemberId = memberId ?? 0,
+                StartDate = DateTime.Today
             };
             return View(model);
         }

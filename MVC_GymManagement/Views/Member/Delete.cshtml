@@ -9,7 +9,7 @@
     <p>Their profile, photo and membership history will be removed. This can't be undone.</p>
 
     <div class="confirm-summary">
-        <img class="avatar" src="~/images/default-avatar.png" />
+        <img class="avatar" src="@Url.Action("Picture", new { id = Model.Id })" alt="" onerror="this.onerror=null;this.src='@Url.Content("~/images/default-avatar.png")'" />
         <div>
             <div class="fw-800">@Model.Name</div>
             <div class="muted" style="font-size:13.5px">@Model.Email · @Model.Phone</div>

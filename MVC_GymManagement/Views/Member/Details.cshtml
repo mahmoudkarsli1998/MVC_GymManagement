@@ -1,26 +1,23 @@
-﻿@model MemberDetailsViewModel;
+﻿@model MemberDetailsViewModel
 @{
     ViewData["Title"] = $"{Model.Name} Details";
 }
 <div class="card-r" style="margin-bottom:18px">
     <div class="profile-head">
-        <img class="avatar avatar-lg" src="~/images/default-avatar.png" />
+        <img class="avatar avatar-lg" src="@Url.Action("Picture", new { id = Model.Id })" alt="@Model.Name" onerror="this.onerror=null;this.src='@Url.Content("~/images/default-avatar.png")'" />
         <div>
             <h2>@Model.Name</h2>
             @if (Model.MembershipStatus is not null)
             {
-                // Add Class
-                // badge-ok if MembershipStatus is Active
-                // badge-info if MembershipStatus is Upcoming
-                // otherwise badge-mute
-                var css = Model.MembershipStatus switch
-                {
-                    "Active" => "badge-ok",
-                    "Upcoming" => "badge-info",
-                    _ => "badge-mute"
-                };
+
+               var css = Model.MembershipStatus switch
+                 {
+                     "Active" => "badge-ok",
+                     "Upcoming" => "badge-info",
+                     _ => "badge-mute"
+                 };
                 <span class="badge-r @css">@Model.MembershipStatus</span>
-            }
+             }
             else
             {
                 <span class="badge-r badge-mute">No membership</span>
