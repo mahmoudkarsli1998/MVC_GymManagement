@@ -71,5 +71,10 @@ namespace MVC_GymManagement.Repositories.Classes
                 return 0;
             }
         }
+
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate = null, CancellationToken ct = default)
+        
+         =>  predicate is null ? await Set.CountAsync(ct) : await Set.CountAsync(predicate, ct);
+        
     }
 }
