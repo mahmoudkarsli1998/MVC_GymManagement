@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using MVC_GymManagement.Services.Interfaces;
 using MVC_GymManagement.ViewModels.Members;
 
 namespace MVC_GymManagement.Controllers.Members
 {
+    [Authorize (Roles = "SuperAdmin")]
     public class MemberController :  Controller
     {
         private readonly IMemberService _memberService;

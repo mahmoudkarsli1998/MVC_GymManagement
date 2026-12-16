@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using MVC_GymManagement.Services.Interfaces;
@@ -5,6 +6,7 @@ using MVC_GymManagement.ViewModels.Sessions;
 
 namespace MVC_GymManagement.Controllers.Sessions
 {
+    [Authorize]
     public class SessionController : Controller
     {
         private readonly ISessionService _sessionService;
