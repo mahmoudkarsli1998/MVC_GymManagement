@@ -45,5 +45,14 @@ namespace MVC_GymManagement.Controllers
             return View(model);
         }
         #endregion
+
+        #region Logout
+        [HttpPost, Authorize, ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
+        {
+            await _signInManager.SignOutAsync();
+            return RedirectToAction(nameof(Login));
+        }
+        #endregion
     }
 }

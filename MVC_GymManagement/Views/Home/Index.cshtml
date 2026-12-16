@@ -9,7 +9,7 @@
 
 <section class="hero">
     <div>
-        <h1>Welcome back, @* @(User.Identity?.Name ?? *@ "Admin"@* ) *@</h1>
+        <h1>Welcome back, @(User.Identity?.Name ?? "Admin" )</h1>
         <p>Here is what is happening in the gym today.</p>
     </div>
     <div class="hero-actions">

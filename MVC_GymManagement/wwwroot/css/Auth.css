@@ -232,6 +232,12 @@
         margin: 0;
     }
 
+@media (max-width: 640px) {
+    .user-chip .who {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .auth {
         grid-template-columns: 1fr;
