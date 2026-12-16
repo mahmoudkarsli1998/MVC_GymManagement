@@ -54,5 +54,11 @@ namespace MVC_GymManagement.Controllers
             return RedirectToAction(nameof(Login));
         }
         #endregion
+
+        #region Access Denied
+        [HttpGet]
+
+        public IActionResult AccessDenied() => View();
+        #endregion
     }
 }
