@@ -1,6 +1,8 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using MVC_GymManagement.Contexts;
 using MVC_GymManagement.DataSeeding;
+using MVC_GymManagement.Entities.Identity;
 using MVC_GymManagement.Extensions;
 using MVC_GymManagement.Profiles;
 using MVC_GymManagement.Repositories;
@@ -51,6 +53,22 @@ namespace MVC_GymManagement
             {
                 mapper.AddProfile(new MappingProfile());
             });
+
+            #region Identity Services
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.Password.RequireDigit = true;
+                options.Password.RequiredLength = 8;
+                options.Password.RequireNonAlphanumeric = false;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireLowercase = true;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
+                options.Lockout.MaxFailedAccessAttempts = 5; 
+            })
+                .AddEntityFrameworkStores<GymDbContext>()
+                .AddDefaultTokenProviders();  
+            #endregion
 
             var app = builder.Build();
 
