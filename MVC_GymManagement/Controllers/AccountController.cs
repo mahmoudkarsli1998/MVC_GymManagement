@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using MVC_GymManagement.Entities.Identity;
+using MVC_GymManagement.MailHelper;
+using MVC_GymManagement.Services.Interfaces;
 using MVC_GymManagement.ViewModels.Account;
 
 namespace MVC_GymManagement.Controllers
@@ -11,11 +13,13 @@ namespace MVC_GymManagement.Controllers
     {
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly SignInManager<ApplicationUser> _signInManager;
+        private readonly IMailService _mailService;
 
-        public AccountController(UserManager<ApplicationUser> userManager , SignInManager<ApplicationUser> signInManager)
+        public AccountController(UserManager<ApplicationUser> userManager , SignInManager<ApplicationUser> signInManager , IMailService mailService)
         {
             _userManager = userManager;
             _signInManager = signInManager;
+            _mailService = mailService;
         }
         #region Login
         [HttpGet, AllowAnonymous]
@@ -59,6 +63,45 @@ namespace MVC_GymManagement.Controllers
         [HttpGet]
 
         public IActionResult AccessDenied() => View();
+        #endregion
+
+        #region Forgot Password
+        [HttpGet, AllowAnonymous]
+        public IActionResult ForgotPassword() => View();
+
+        [HttpPost,ValidateAntiForgeryToken]
+        public async Task<IActionResult> ForgotPassword(ForgetPasswordViewModel model , CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user is not null)
+            {
+                var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+                var resetLink = Url.Action("ResetPassword", "Account", new 
+                {
+                    email = model.Email,
+                    token = resetToken 
+                },
+                Request.Scheme);
+                await _mailService.SendEmailAsync(new Email
+                {
+                    To = model.Email,
+                    Subject = "Reset Password",
+                    Body = EmailTemplate.ResetPassword(user.FirstName, resetLink!)
+                }, ct);
+            }
+            else
+            {
+                ModelState.AddModelError("", "Invalid Email");
+                return View(model);
+            }
+
+            return RedirectToAction(nameof(CheckYourInbox));
+        }
+
+        [HttpGet]
+        public IActionResult CheckYourInbox() => View();
         #endregion
     }
 }

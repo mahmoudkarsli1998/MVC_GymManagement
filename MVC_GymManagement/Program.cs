@@ -4,6 +4,7 @@ using MVC_GymManagement.Contexts;
 using MVC_GymManagement.DataSeeding;
 using MVC_GymManagement.Entities.Identity;
 using MVC_GymManagement.Extensions;
+using MVC_GymManagement.MailHelper;
 using MVC_GymManagement.Profiles;
 using MVC_GymManagement.Repositories;
 using MVC_GymManagement.Repositories.Classes;
@@ -41,6 +42,7 @@ namespace MVC_GymManagement
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
             builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
+            builder.Services.AddScoped<IMailService, MailService>();
 
 
             //Default life time --> transient
@@ -68,6 +70,14 @@ namespace MVC_GymManagement
             })
                 .AddEntityFrameworkStores<GymDbContext>()
                 .AddDefaultTokenProviders();  
+
+            builder.Services.Configure<DataProtectionTokenProviderOptions>(options =>
+            {
+                options.TokenLifespan = TimeSpan.FromHours(2);
+            });
+
+
+            builder.Services.Configure<MailSettings>(builder.Configuration.GetSection("MailSettings"));
             #endregion
 
             var app = builder.Build();
