@@ -103,5 +103,36 @@ namespace MVC_GymManagement.Controllers
         [HttpGet]
         public IActionResult CheckYourInbox() => View();
         #endregion
+
+        #region Reset Password
+        [HttpGet]
+        public IActionResult ResetPassword(string email, string token)
+        {
+            if (email is null || token is null) return BadRequest();
+            var model = new ResetPasswordViewModel
+            {
+                Email = email,
+                Token = token
+            };
+            return View(model);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> ResetPassword(ResetPasswordViewModel model, CancellationToken ct)
+        {
+            if (!ModelState.IsValid) return View(model);
+            var user = await _userManager.FindByEmailAsync(model.Email);
+            if (user is null) return RedirectToAction(nameof(Login));
+            var result = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
+            if (!result.Succeeded)
+            {
+                foreach (var error in result.Errors)
+                    ModelState.AddModelError("", error.Description);
+                return View(model);
+            }
+            TempData["SuccessMessage"] = "Password reset successfully.";
+            return RedirectToAction(nameof(Login));
+        }
+        #endregion
     }
 }
