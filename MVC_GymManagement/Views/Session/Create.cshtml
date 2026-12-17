@@ -1,0 +1,67 @@
+@model CreateSessionViewModel
+@{
+    ViewData["Title"] = "Schedule session";
+    var trainers = (SelectList)ViewBag.Trainers;
+}
+
+<div class="page-head">
+    <div>
+        <h1 class="page-title">Schedule session</h1>
+        <p class="page-sub">Add a group class to the schedule and assign a trainer.</p>
+    </div>
+</div>
+
+@if (!trainers.Any())
+{
+    <div class="callout" style="max-width:860px;margin-bottom:18px">
+        <i class="bi bi-info-circle"></i>
+        <div>There are no trainers. <a asp-controller="Trainer" asp-action="Create">Add a trainer</a> first.</div>
+    </div>
+}
+
+<form asp-action="Create" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="form-alert"></div>
+
+    <div class="form-section">
+        <h2 class="form-section-title">Session</h2>
+        <p class="form-section-hint">A trainer can't run two sessions at the same time.</p>
+        <div class="form-grid">
+            <div class="field full">
+                <label asp-for="Description"></label>
+                <textarea asp-for="Description" class="input-r" rows="3"></textarea>
+                <span asp-validation-for="Description" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="TrainerId"></label>
+                <select asp-for="TrainerId" asp-items="trainers" class="input-r">
+                    <option value="0">Choose a trainer</option>
+                </select>
+                <span asp-validation-for="TrainerId" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="Capacity"></label>
+                <input asp-for="Capacity" class="input-r" min="1" max="25" />
+                <span asp-validation-for="Capacity" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="StartDate"></label>
+                <input asp-for="StartDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="StartDate" class="field-error"></span>
+            </div>
+            <div class="field">
+                <label asp-for="EndDate"></label>
+                <input asp-for="EndDate" type="datetime-local" class="input-r" />
+                <span asp-validation-for="EndDate" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <a class="btn-r btn-ghost-r" asp-action="Index">Cancel</a>
+        <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save session</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
